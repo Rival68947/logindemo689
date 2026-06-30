@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nimbus — Sign in or create an account</title>
+<meta name="description" content="Access your Nimbus account or create a new one." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated gradient backdrop -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__orb backdrop__orb--one"></div>
+    <div class="backdrop__orb backdrop__orb--two"></div>
+    <div class="backdrop__orb backdrop__orb--three"></div>
+    <div class="backdrop__grid"></div>
+  </div>
+
+  <!-- Dark mode toggle -->
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+    <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <line x1="12" y1="2" x2="12" y2="4"></line>
+      <line x1="12" y1="20" x2="12" y2="22"></line>
+      <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+      <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+      <line x1="2" y1="12" x2="4" y2="12"></line>
+      <line x1="20" y1="12" x2="22" y2="12"></line>
+      <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+      <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+    </svg>
+    <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+
+  <main class="stage">
+    <div class="card" id="authCard">
+
+      <!-- Brand mark -->
+      <div class="card__brand">
+        <span class="card__brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M6 26V6h4.2l11.6 14.8V6H26v20h-4.2L10.2 11.2V26H6z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="card__brand-name">Nimbus</span>
+      </div>
+
+      <!-- Tab switch -->
+      <div class="tabs" role="tablist" aria-label="Authentication mode">
+        <button class="tabs__btn is-active" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="panelLogin">Sign in</button>
+        <button class="tabs__btn" id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="panelSignup">Create account</button>
+        <span class="tabs__indicator" id="tabsIndicator" aria-hidden="true"></span>
+      </div>
+
+      <!-- Form viewport: holds both panels for the sliding transition -->
+      <div class="form-viewport">
+        <div class="form-track" id="formTrack">
+
+          <!-- ============ LOGIN PANEL ============ -->
+          <section class="panel" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+            <header class="panel__head">
+              <h1 class="panel__title">Welcome back</h1>
+              <p class="panel__subtitle">Sign in to keep things moving.</p>
+            </header>
+
+            <form id="loginForm" class="auth-form" novalidate>
+
+              <div class="field">
+                <input type="email" id="loginEmail" name="email" class="field__input" placeholder=" " autocomplete="email" required />
+                <label for="loginEmail" class="field__label">Email address</label>
+                <span class="field__error" id="loginEmailError" role="alert"></span>
+              </div>
+
+              <div class="field field--has-eye">
+                <input type="password" id="loginPassword" name="password" class="field__input" placeholder=" " autocomplete="current-password" required />
+                <label for="loginPassword" class="field__label">Password</label>
+                <button type="button" class="field__eye" data-target="loginPassword" aria-label="Show password">
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+                <span class="field__error" id="loginPasswordError" role="alert"></span>
+              </div>
+
+              <div class="auth-form__row">
+                <label class="checkbox">
+                  <input type="checkbox" id="rememberMe" name="rememberMe" />
+                  <span class="checkbox__box" aria-hidden="true"></span>
+                  <span class="checkbox__label">Remember me</span>
+                </label>
+                <a href="#" class="link link--muted" id="forgotPasswordLink">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="btn btn--primary" id="loginSubmit" disabled>
+                <span class="btn__label">Sign in</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+
+              <div class="divider"><span>or continue with</span></div>
+
+              <div class="social-row">
+                <button type="button" class="btn btn--social" id="googleLogin">
+                  <svg viewBox="0 0 18 18" width="18" height="18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92a8.78 8.78 0 0 0 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.81.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A8.6 8.6 0 0 0 9 0 9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="btn btn--social" id="githubLogin">
+                  <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                  <span>GitHub</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ============ SIGN UP PANEL ============ -->
+          <section class="panel" id="panelSignup" role="tabpanel" aria-labelledby="tabSignup">
+            <header class="panel__head">
+              <h1 class="panel__title">Create your account</h1>
+              <p class="panel__subtitle">Start your free workspace in seconds.</p>
+            </header>
+
+            <form id="signupForm" class="auth-form" novalidate>
+
+              <div class="field">
+                <input type="text" id="signupName" name="fullName" class="field__input" placeholder=" " autocomplete="name" required />
+                <label for="signupName" class="field__label">Full name</label>
+                <span class="field__error" id="signupNameError" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <input type="text" id="signupUsername" name="username" class="field__input" placeholder=" " autocomplete="username" required />
+                <label for="signupUsername" class="field__label">Username</label>
+                <span class="field__error" id="signupUsernameError" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <input type="email" id="signupEmail" name="email" class="field__input" placeholder=" " autocomplete="email" required />
+                <label for="signupEmail" class="field__label">Email address</label>
+                <span class="field__error" id="signupEmailError" role="alert"></span>
+              </div>
+
+              <div class="field field--has-eye">
+                <input type="password" id="signupPassword" name="password" class="field__input" placeholder=" " autocomplete="new-password" required />
+                <label for="signupPassword" class="field__label">Password</label>
+                <button type="button" class="field__eye" data-target="signupPassword" aria-label="Show password">
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+                <span class="field__error" id="signupPasswordError" role="alert"></span>
+
+                <!-- Password strength + character counter -->
+                <div class="password-meta">
+                  <div class="strength-bar" id="strengthBar" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="password-meta__row">
+                    <span class="strength-label" id="strengthLabel">Password strength</span>
+                    <span class="char-counter" id="charCounter">0 / 8+</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field field--has-eye">
+                <input type="password" id="signupConfirm" name="confirmPassword" class="field__input" placeholder=" " autocomplete="new-password" required />
+                <label for="signupConfirm" class="field__label">Confirm password</label>
+                <button type="button" class="field__eye" data-target="signupConfirm" aria-label="Show password">
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+                <span class="field__error" id="signupConfirmError" role="alert"></span>
+              </div>
+
+              <label class="checkbox checkbox--terms">
+                <input type="checkbox" id="termsAccept" name="terms" required />
+                <span class="checkbox__box" aria-hidden="true"></span>
+                <span class="checkbox__label">I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a></span>
+              </label>
+              <span class="field__error" id="termsError" role="alert"></span>
+
+              <button type="submit" class="btn btn--primary" id="signupSubmit" disabled>
+                <span class="btn__label">Create account</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+
+              <div class="divider"><span>or continue with</span></div>
+
+              <div class="social-row">
+                <button type="button" class="btn btn--social" id="googleSignup">
+                  <svg viewBox="0 0 18 18" width="18" height="18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92a8.78 8.78 0 0 0 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.81.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A8.6 8.6 0 0 0 9 0 9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="btn btn--social" id="githubSignup">
+                  <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                  <span>GitHub</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </span>
+    <span class="toast__message" id="toastMessage">Success</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
